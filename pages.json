@@ -1,0 +1,28 @@
+{
+  "pages": [
+    {"path": "pages/home/index", "style": {"navigationBarTitleText": "毛孩子健康助手", "navigationBarBackgroundColor": "#FF9500", "navigationBarTextStyle": "white"}},
+    {"path": "pages/diagnosis/index", "style": {"navigationBarTitleText": "AI诊断"}},
+    {"path": "pages/community/index", "style": {"navigationBarTitleText": "社区"}},
+    {"path": "pages/reminders/index", "style": {"navigationBarTitleText": "提醒"}},
+    {"path": "pages/pet-detail/index", "style": {"navigationBarTitleText": "宠物档案"}},
+    {"path": "pages/add-pet/index", "style": {"navigationBarTitleText": "添加宠物"}}
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "毛孩子健康助手",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#F5F5F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF9500",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {"pagePath": "pages/home/index", "text": "首页"},
+      {"pagePath": "pages/diagnosis/index", "text": "AI诊断"},
+      {"pagePath": "pages/community/index", "text": "社区"},
+      {"pagePath": "pages/reminders/index", "text": "提醒"}
+    ]
+  }
+}

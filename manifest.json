@@ -1,0 +1,25 @@
+{
+  "name": "毛孩子健康助手",
+  "appid": "wx3662d36a5d5a2f75",
+  "description": "🐾 毛孩子健康助手 - 您的宠物健康+社交管家",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformQuiet": true,
+  "app-plus": {
+    "usingComponents": true
+  },
+  "mp-weixin": {
+    "appid": "wx3662d36a5d5a2f75",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "router": {
+      "mode": "hash"
+    }
+  }
+}

@@ -1,0 +1,623 @@
+/* Base Reset & Styles */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* App Container */
+#app {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+
+/* Scrollable content area */
+.page-content {
+  padding-bottom: calc(var(--tabbar-height) + 20px);
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 { font-size: var(--font-size-3xl); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-xl); }
+h4 { font-size: var(--font-size-lg); }
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* Lists */
+ul, ol {
+  list-style: none;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Inputs */
+input, textarea, select {
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* 症状描述文本框 */
+.symptom-textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+  color: var(--text);
+}
+.symptom-textarea:focus {
+  border-color: #FF9500;
+}
+
+/* SVG图标系统 */
+.icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.icon-16 { width: 16px; height: 16px; }
+.icon-20 { width: 20px; height: 20px; }
+.icon-28 { width: 28px; height: 28px; }
+.icon-32 { width: 32px; height: 32px; }
+.icon-40 { width: 40px; height: 40px; }
+.icon-48 { width: 48px; height: 48px; }
+.icon svg { width: 100%; height: 100%; }
+
+/* App Logo */
+.app-logo {
+  width: 36px;
+  height: 36px;
+}
+
+/* 诊断类型图标（SVG优先，降级emoji） */
+.type-icon-svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  margin: 0 auto 6px;
+  color: var(--primary);
+}
+
+/* 严重程度徽章 */
+.severity-badge.success { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+.severity-badge.warning { background: #fffbe6; color: #fa8c16; border: 1px solid #ffe58f; }
+.severity-badge.danger { background: #fff2f0; color: #ff4d4f; border: 1px solid #ffccc7; }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: var(--text); }
+.text-secondary { color: var(--text-secondary); }
+.text-light { color: var(--text-light); }
+.text-orange { color: var(--primary); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-danger { color: var(--danger); }
+
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-base { gap: var(--space-base); }
+.gap-lg { gap: var(--space-lg); }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+/* Tag/Badge */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+}
+
+.tag-orange {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.tag-green {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.tag-yellow {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.tag-red {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+/* Page Header */
+.page-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: var(--space-xl) var(--space-lg);
+  padding-top: calc(var(--space-xl) + env(safe-area-inset-top));
+}
+
+.page-header h1 {
+  color: white;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fade-in { animation: fadeIn var(--transition-slow) forwards; }
+.animate-slide-up { animation: slideUp var(--transition-slow) forwards; }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-light);
+  border-radius: 2px;
+}
+
+/* Safe area for mobile */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .tabbar {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ========== Back Button ========== */
+.page-back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+  z-index: 10;
+}
+.page-back-btn:hover {
+  background: var(--bg);
+}
+.page-header.with-back {
+  padding-left: 36px;
+}
+
+/* 页面切换动画 */
+.page-content {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 卡片进入动画 */
+.diagnosis-card, .result-card {
+  animation: slideUp 0.25s ease-out;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 按钮点击效果 */
+.btn:active {
+  transform: scale(0.97);
+  transition: transform 0.1s;
+}
+
+/* 选中高亮 */
+.type-card.selected {
+  animation: selectPop 0.2s ease-out;
+}
+@keyframes selectPop {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* ========== Toast 样式 ========== */
+#toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  max-width: 80%;
+  text-align: center;
+}
+#toast.show {
+  opacity: 1;
+}
+
+/* ========== 页面切换动画 ========== */
+#pagesContainer {
+  overflow-x: hidden;
+}
+.page-content {
+  animation: pageIn 0.2s ease-out;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 诊断页特殊动画 */
+.diagnosis-page {
+  animation: slideUp 0.25s ease-out;
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== 按钮反馈 ========== */
+.btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+.btn {
+  transition: all 0.2s;
+}
+
+/* ========== 卡片交互 ========== */
+.type-card:active {
+  transform: scale(0.97);
+}
+.diagnosis-card:active,
+.result-card:active,
+.reminder-item:active,
+.post-card:active {
+  opacity: 0.9;
+  transform: scale(0.99);
+}
+
+/* ========== Modal 动画 ========== */
+.modal-mask {
+  transition: background-color 0.2s;
+}
+.modal-content {
+  transition: transform 0.25s ease-out, opacity 0.2s;
+}
+
+/* ========== 滚动优化 ========== */
+.page-content {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ========== 滚动条美化 ========== */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ========== 输入框聚焦样式 ========== */
+input:focus, textarea:focus, select:focus {
+  border-color: #FF9500 !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.1);
+}
+
+/* ========== Modal 增强 ========== */
+.modal-mask {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.modal-content {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  border-radius: 16px 16px 0 0;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-mask.show {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ========== 选中状态优化 ========== */
+.type-card.selected {
+  animation: selectPop 0.2s ease-out;
+}
+@keyframes selectPop {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* ========== 首页增强 ========== */
+.home-header {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ========== TabBar 增强 ========== */
+.tab-item.active .tab-icon {
+  color: #FF9500;
+}
+.tab-item.active .tab-label {
+  color: #FF9500;
+}
+
+/* ========== 第三轮：最终打磨 ========== */
+
+/* 安全区域适配 (iPhone刘海屏) */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 防止iOS弹性滚动 */
+#pagesContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 60px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
+}
+
+/* 触摸反馈 */
+* {
+  -webkit-tap-highlight-color: rgba(255, 149, 0, 0.1);
+}
+
+/* 禁用文字选择（按钮/卡片） */
+button, .type-card, .action-card, .pet-card, .reminder-item, .post-card {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 图片优化 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 字体平滑 */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 移动端优化 */
+@media (max-width: 375px) {
+  .type-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .info-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 横屏适配 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .home-header {
+    padding: 10px 16px !important;
+  }
+  .diagnosis-header-bar {
+    padding: 8px 16px !important;
+  }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 768px) {
+  .page-content {
+    max-width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+  }
+  #pagesContainer {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 480px;
+  }
+}
+
+/* 打印样式隐藏底部导航 */
+@media print {
+  .tabbar { display: none !important; }
+  #pagesContainer { bottom: 0 !important; }
+}
+
+/* 减少动画（无障碍） */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "pet-assistant-miniprogram",
+  "version": "1.0.0",
+  "description": "🐾 毛孩子健康助手 - 微信小程序版",
+  "main": "main.js",
+  "scripts": {
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "dev:h5": "uni"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-5000820260420001",
+    "vue": "^2.7.0"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli": "3.0.0-alpha-5000820260420001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-alpha-5000820260420001"
+  }
+}
